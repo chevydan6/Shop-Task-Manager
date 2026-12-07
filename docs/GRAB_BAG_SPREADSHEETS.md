@@ -1,0 +1,11 @@
+# Grab Bag spreadsheet import/export
+
+Use CSV (UTF-8), editable in Excel or LibreOffice, without adding dependencies. Buttons inside unlocked Grab Bag: Save CSV template, Import jobs CSV, Export jobs CSV. Four columns: Task title, GOAL / Instructions, Directed by, Director name. Template contains headers only; import dialog explains one job per row and SGT/AIRMAN. Export contains all active definitions in the selected pool, including issued/completed definitions, but no status/sign-offs/passwords. CSV is not a backup.
+
+Import appends jobs; it never overwrites issued tasks or history. Preview shows all candidate jobs, skips exact duplicates in the file/current pool, and allows repeated titles when instructions or directing details differ. Validation errors include record numbers; any error prevents the whole import. Confirm requires MAN number and a still-unlocked session; pool ID is captured before dialogs so rollover cannot silently redirect import. Recheck against database at commit, and insert/audit in one transaction. Imported jobs follow existing draw timing (no extra same-day batch).
+
+Support comma, semicolon and tab delimiters, UTF-8 BOM and UTF-16 BOM. Max 10 MB / 5000 records. Keep multiline instructions and Unicode. Export neutralizes spreadsheet formulas using reversible leading apostrophes; exported jobs round-trip as plain text. Atomic file replacement and explicit .csv extension. Exported files can be read without the application's password; state this in export UI. The application tab remains password-gated and private audit stays outside public history.
+
+Duplicate matching ignores title and director-name capitalization; instruction text remains case-sensitive. Export/import uses a leading apostrophe to keep formula-like values as text. To preserve a literal leading apostrophe before =, +, -, or @ in a hand-authored CSV, double that apostrophe. File save dialogs append .csv before checking for an existing file, retaining normal overwrite confirmation.
+
+CSV formatting correction: all cells, including multiword headers and job text, are double-quoted to protect spaces during spreadsheet import. Blank desktop template and documentation template updated; original desktop template backed up. 101 tests pass, including quoted header/data and existing CSV roundtrip tests.

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Shop Task Manager
+Comment=Manage recurring shop tasks and shift checklists
+Exec=/opt/shop-task-manager/ShopTaskManager
+Icon=shop-task-manager
+Terminal=false
+Type=Application
+Categories=Office;Utility;
+StartupNotify=true
+StartupWMClass=ShopTaskManager
+Keywords=shop;tasks;checklist;shifts;

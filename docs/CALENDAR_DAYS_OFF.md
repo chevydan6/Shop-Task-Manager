@@ -1,0 +1,15 @@
+# Calendar days off
+
+User can select a date/range in Monthly Calendar, mark selected shifts off, and label it Holiday or Day off with a MAN number and reason. Default selection is the entire shop. Optional weekends-only range avoids entering each Saturday/Sunday separately. No automatic national holiday assumptions. Dates refer to shift START dates; a Sunday 11 PM shift is controlled by Sunday even after midnight.
+
+Days off suppress new recurring assignments and Grab Bag draws for those shifts. Daily and fixed weekly/monthly dates on a day off are skipped rather than counted missed. Window-based tasks release on the first working shift/date within their existing window; no task if the entire window is off. Open work and history remain; recording a day off does not cancel already issued tasks. The dialog explains this. Completion/progress is locked during a marked-off shift. Transfers skip nonworking shift instances. Dates in the past cannot be edited.
+
+Grab Bag week = seven working dates per configured shift. Month keeps its original calendar-span day count as that period's working-date allowance (e.g. Nov17–Dec16 = 30 working dates). Each shift stops receiving new draws after its allowance; the pool end extends until every configured active shift has had its allowance. Calendar closures—not simply failing to open the app—extend the period. Optional reset starts the day after that adjusted end. Existing quotas, task identity, once-daily draws, outstanding tasks and password privacy remain unchanged. Calendar can change capacity without revealing private pool contents. Removing future closures recalculates the end.
+
+Current day's changes affect new assignments only; issued tasks remain accountable. Reopening the current date after removing a closure can generate recurring tasks omitted earlier via cursor rewind and unique occurrence keys. Grab Bag never generates an extra batch on a date already drawn. Closures may be entered up to ten years ahead and ranges up to 366 dates; no infinite recurrence model.
+
+Implementation: WorkDays mixin and Qt calendar dialog. Schema v3 adds work_days_off and grab_pools.nominal_end with verified pre-migration backup, atomic migration, v1/v2 restore upgrades. Audit changes append DAY_OFF_UPDATED events. No auth changes.
+
+Review fixes: Shared window eligibility retains shifts that work later in the window, with the deadline covering their last working instance. Transferable shared windows start with the first working shift. Explicit shift retirement/replacement carries future holidays to the replacement and records DAY_OFF_SHIFT_REASSIGNED while retaining the original audit.
+
+Verification: 89 tests pass. Review reproductions for shared-window eligibility, initial transfer ownership, and replacement-shift holiday retention all failed before fixes and passed afterward. Calendar editor screenshots inspected. Live v2 database copy upgraded to v3 with existing tasks/progress/pool entries unchanged, integrity/FK checks passed, and a pre-upgrade backup retained.
